@@ -1,20 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Picture in Picture</title>
-    <link rel="icon" type="image/png" href="https://www.google.com/s2/u/0/favicons?domain=rahul.design">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Preview a screen share or local video, then float it in Picture-in-Picture when your browser supports it.">
+<title>Float Frame | Picture-in-Picture</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./script.js" type="module"></script>
 </head>
 <body>
-    <!-- Video -->
-    <video id="video" controls height = "360" width="640" hidden></video>
-    <!-- Button -->
-    <div class="button-container">
-        <button id="button">START</button>
+ <header class="mast"><div class="shell"><span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="5" width="22" height="16" rx="3" stroke="currentColor" stroke-width="2"/><rect x="14" y="11" width="10" height="9" rx="2" fill="currentColor"/></svg> Float Frame</span><span class="edition">Picture-in-Picture</span></div></header>
+ <main class="shell">
+  <div class="intro"><p class="eyebrow">Local video workspace</p><h1>Float your video.</h1><p>Share a tab, window, or screen, or open a video from your device. Then keep it in view while you work.</p></div>
+  <div class="workspace">
+   <section class="player" aria-labelledby="preview-title">
+    <header><h2 id="preview-title">Preview</h2><span id="source" class="tag">No source</span></header>
+    <div class="viewport">
+     <div id="empty" class="empty"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="5" stroke="currentColor" stroke-width="2"/><path d="m17 14 10 6-10 6z" fill="currentColor"/></svg><p>Choose a video source</p></div>
+     <video id="video" controls playsinline preload="metadata" hidden></video>
     </div>
-    <!-- Script -->
-    <script src="script.js"></script>
+   </section>
+   <section class="actions" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controls</h2>
+    <p class="label">1. Choose a source</p>
+    <div class="buttons">
+     <button id="screen" type="button">Share screen</button>
+     <label class="filelabel"><span>Open local video</span><input id="file" type="file" accept="video/*,.mp4,.webm,.mov,.m4v"></label>
+     <button id="sample" class="quiet" type="button">Play sample</button>
+    </div>
+    <p class="label">2. Open a floating window</p>
+    <button id="pip" type="button" class="primary" disabled>Enter Picture-in-Picture</button>
+    <p class="hint" id="support"></p>
+    <p id="status" class="status" role="status" aria-live="polite">Choose a source to begin.</p>
+    <button id="stop" type="button" class="quiet" disabled>Stop preview</button>
+   </section>
+  </div>
+  <footer>Local files and screen shares stay in your browser. This app does not record or upload them.</footer>
+  <noscript><p>Enable JavaScript to use the player.</p></noscript>
+ </main>
 </body>
 </html>
